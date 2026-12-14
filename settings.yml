@@ -64,6 +64,38 @@ worx_link_icon:
   default: "briefcase"
   description: "Font Awesome icon name (without 'fa-' prefix). An icon outside Discourse's bundled subset renders as nothing at all — add it to modifiers.svg_icons in about.json if you change this."
 
+# YOD-888 — yoDEV Mail, pinned directly below worX. Where it goes depends on the visitor.
+
+mail_enabled:
+  type: bool
+  default: true
+  description: "Show the yoDEV Mail link. Turn off to remove it without affecting the other links."
+
+mail_link_title:
+  type: string
+  default: "yoDEV Mail"
+  description: "Text shown in the sidebar"
+
+mail_link_icon:
+  type: string
+  default: "envelope"
+  description: "Font Awesome icon name (without 'fa-' prefix). An icon outside Discourse's bundled subset renders as nothing at all — add it to modifiers.svg_icons in about.json if you change this."
+
+mail_anon_url:
+  type: string
+  default: "https://yodev.dev/mail"
+  description: "Where visitors who aren't logged in go: the homepage Mail section."
+
+mail_member_url:
+  type: string
+  default: "https://yodev.dev/api/auth/start?return=%2Fmail"
+  description: "Where logged-in members without a mailbox go: signs them in to yodev.dev through their forum session, then opens the address steps. Plain /mail would show them the 'create an account' section if they aren't signed in to yodev.dev yet."
+
+mail_inbox_url:
+  type: string
+  default: "https://webmail.yodev.dev"
+  description: "Where members who already have yoDEV Mail (forum group `mail`) go: their inbox."
+
 # YOD-767 — Support (worX), pinned directly below Calculadora de tokens.
 
 support_enabled:

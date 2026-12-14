@@ -49,6 +49,26 @@ export default apiInitializer((api) => {
     });
   }
 
+  // YOD-888: yoDEV Mail, directly beneath worX. One link, three destinations:
+  // the forum knows who is logged in and who has a mailbox, yodev.dev/mail only
+  // knows its own session. The groups are the member's own, as of page load; a
+  // member who joined since then gets the /mail page, which opens the mailbox too.
+  if (settings.mail_enabled) {
+    let mailUrl = settings.mail_anon_url;
+    if (currentUser) {
+      const hasMailbox = currentUser.groups?.some((g) => g.name === "mail");
+      mailUrl = hasMailbox ? settings.mail_inbox_url : settings.mail_member_url;
+    }
+
+    api.addCommunitySectionLink({
+      name: "yodev-mail",
+      href: mailUrl,
+      title: settings.mail_link_title,
+      text: settings.mail_link_title,
+      icon: settings.mail_link_icon,
+    });
+  }
+
   // YOD-767: worX support, directly beneath the token calculator. The
   // calculator lives in yodev-token-calculator-theme at slot -98, so this
   // takes -97 (see common.scss).
